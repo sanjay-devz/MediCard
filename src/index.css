@@ -30,15 +30,14 @@
   inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  transform-style: preserve-3d;
 }
 
 .card-face-front {
-  transform: rotateY(0deg) translateZ(1px);
+  transform: rotateY(0deg) translateZ(2px);
 }
 
 .card-face-back {
-  transform: rotateY(180deg) translateZ(1px);
+  transform: rotateY(180deg) translateZ(2px);
 }
 
 /* Container query root lives INSIDE the face wrapper so containment never breaks backface-visibility */

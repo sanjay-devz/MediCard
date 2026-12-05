@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence, useSpring, useTransform } from 'framer-motion';
 import { getDialableHref } from '../utils/medicard';
 
 export default function WalletCard3D({ profile, formattedAge, side, onFlip }) {
@@ -8,6 +8,23 @@ export default function WalletCard3D({ profile, formattedAge, side, onFlip }) {
   const [tilt, setTilt] = useState({ x: 0, y: 0, glareX: 50, glareY: 50, active: false });
 
   const isBack = side === 'back';
+
+  const flipY = useSpring(isBack ? 180 : 0, { stiffness: 190, damping: 22, mass: 0.9 });
+  const tiltY = useSpring(0, { stiffness: 360, damping: 30, mass: 0.5 });
+  const tiltX = useSpring(0, { stiffness: 360, damping: 30, mass: 0.5 });
+
+  useEffect(() => {
+    flipY.set(isBack ? 180 : 0);
+  }, [isBack, flipY]);
+
+  useEffect(() => {
+    tiltY.set(tilt.y);
+    tiltX.set(tilt.x);
+  }, [tilt.x, tilt.y, tiltX, tiltY]);
+
+  const combinedRotateY = useTransform([flipY, tiltY], ([f, t]) => f + t);
+  const frontVisibility = useTransform(flipY, (v) => (v >= 90 ? 'hidden' : 'visible'));
+  const backVisibility = useTransform(flipY, (v) => (v < 90 ? 'hidden' : 'visible'));
 
   const fullName = (profile.fullName || '').trim().toUpperCase() || 'YOUR NAME';
   const bloodGroup = profile.bloodGroup || '--';
@@ -81,20 +98,16 @@ export default function WalletCard3D({ profile, formattedAge, side, onFlip }) {
         onClick={handleClick}
         onKeyDown={handleKeyDown}
         aria-label={`Emergency ID card preview. Showing ${side} side. Press Enter or click to flip.`}
-        animate={{
-          rotateY: (isBack ? 180 : 0) + tilt.y,
-          rotateX: tilt.x,
+        style={{
+          rotateY: combinedRotateY,
+          rotateX: tiltX,
         }}
-        transition={
-          tilt.active
-            ? { type: 'spring', stiffness: 400, damping: 32, mass: 0.5 }
-            : { type: 'spring', stiffness: 190, damping: 22, mass: 0.9 }
-        }
         className="card-3d relative w-full aspect-[85.6/54] cursor-pointer rounded-[14px] outline-none focus-visible:ring-4 focus-visible:ring-[#c91520]/25"
       >
-        {/* FRONT SIDE FACE WRAPPER (Clean 3D plane, no container-type/overflow so backface-visibility never fails) */}
-        <div
+        {/* FRONT SIDE FACE WRAPPER (Clean 3D plane + midpoint visibility cutoff so front never mirrors on back) */}
+        <motion.div
           aria-hidden={isBack}
+          style={{ visibility: frontVisibility }}
           className={`card-face card-face-front ${isBack ? 'pointer-events-none' : 'pointer-events-auto'}`}
         >
           <article className="wallet-card-surface relative w-full h-full rounded-[14px] p-[5%] flex flex-col overflow-hidden border border-[#efb9bc] text-[#182331] shadow-[0_14px_32px_rgba(24,35,49,0.14)]">
@@ -257,11 +270,12 @@ export default function WalletCard3D({ profile, formattedAge, side, onFlip }) {
               <span className="shrink-0">01 — 02</span>
             </div>
           </article>
-        </div>
+        </motion.div>
 
-        {/* BACK SIDE FACE WRAPPER (Clean 3D plane, rotated 180deg) */}
-        <div
+        {/* BACK SIDE FACE WRAPPER (Clean 3D plane, rotated 180deg + midpoint visibility cutoff) */}
+        <motion.div
           aria-hidden={!isBack}
+          style={{ visibility: backVisibility }}
           className={`card-face card-face-back ${!isBack ? 'pointer-events-none' : 'pointer-events-auto'}`}
         >
           <article className="wallet-card-surface relative w-full h-full rounded-[14px] p-[5%] flex flex-col overflow-hidden border border-[#efb9bc] text-[#182331] shadow-[0_14px_32px_rgba(24,35,49,0.14)]">
@@ -365,7 +379,7 @@ export default function WalletCard3D({ profile, formattedAge, side, onFlip }) {
               <span className="shrink-0">02 — 02</span>
             </div>
           </article>
-        </div>
+        </motion.div>
       </motion.div>
     </div>
   );
