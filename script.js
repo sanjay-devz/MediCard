@@ -104,6 +104,12 @@
     }
   }
 
+  function trackEvent(name, props) {
+    if (typeof window.va === "function") {
+      window.va("event", props ? { name, data: props } : { name });
+    }
+  }
+
   function hasAnyProfileData(profile) {
     return fields.some((id) => (profile[id] || "").trim().length > 0) ||
       profile.organDonor ||
@@ -1089,6 +1095,7 @@
       link.href = url;
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+      trackEvent("pdf_downloaded", { mode: store.settings.printMode });
       showToast("Emergency card PDF downloaded.");
     };
 
@@ -1287,6 +1294,7 @@
       renderProfileSelect();
       populateFormFromProfile();
       saveStore();
+      trackEvent("profile_created");
       showToast(`Created profile "${name}".`);
     });
   });
@@ -1365,6 +1373,7 @@
       profile.organDonor = sampleProfile.organDonor;
       populateFormFromProfile();
       saveStore();
+      trackEvent("sample_loaded");
       showToast("Sample emergency card loaded.");
     };
 
@@ -1429,11 +1438,13 @@
         "Print blank",
         () => {
           closeConfirm();
+          trackEvent("card_printed", { mode: store.settings.printMode });
           window.print();
         }
       );
       return;
     }
+    trackEvent("card_printed", { mode: store.settings.printMode });
     window.print();
   });
 
