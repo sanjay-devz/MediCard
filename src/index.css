@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', ui-sans-serif, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* 3D Card Stage & Clean Face Separation (Prevents Chromium container-type backface bleed-through) */
+.card-stage {
+  perspective: 1200px;
+}
+
+.card-3d {
+  transform-style: preserve-3d;
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.card-face-front {
+  transform: rotateY(0deg) translateZ(1px);
+}
+
+.card-face-back {
+  transform: rotateY(180deg) translateZ(1px);
+}
+
+/* Container query root lives INSIDE the face wrapper so containment never breaks backface-visibility */
+.wallet-card-surface {
+  container-type: inline-size;
+  background: linear-gradient(135deg, #ffffff 0%, #ffffff 62%, #fff0f0 100%);
+}
+
+.wallet-card-surface::after {
+  content: "";
+  position: absolute;
+  width: 31.5cqw;
+  height: 31.5cqw;
+  border: 1px solid rgba(201, 21, 32, 0.07);
+  border-radius: 50%;
+  right: -12cqw;
+  bottom: -20cqw;
+  box-shadow:
+    0 0 0 3.5cqw rgba(201, 21, 32, 0.07),
+    0 0 0 7.4cqw rgba(201, 21, 32, 0.07);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Print Styles for Home Printer Cut-Out Sheet & Exact CR80 Card Size */
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-shell,
+  .print-grid,
+  .print-preview-col,
+  .print-preview-panel {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: none !important;
+  }
+
+  body[data-print-mode="sheet"] .print-sheet-header {
+    display: block !important;
+    text-align: center;
+    margin-bottom: 8mm;
+    font-family: var(--font-sans);
+  }
+
+  body[data-print-mode="sheet"] .card-stage {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    perspective: none !important;
+  }
+
+  body[data-print-mode="sheet"] .card-3d {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 8mm !important;
+    width: auto !important;
+    aspect-ratio: auto !important;
+    transform: none !important;
+  }
+
+  body[data-print-mode="sheet"] .card-face {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    backface-visibility: visible !important;
+    -webkit-backface-visibility: visible !important;
+    pointer-events: auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  body[data-print-mode="sheet"] .wallet-card-surface {
+    width: 85.6mm !important;
+    height: 54mm !important;
+    border-radius: 3mm !important;
+    outline: 0.4mm dashed #aab3c0 !important;
+    outline-offset: 1.5mm !important;
+    box-shadow: none !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  body[data-print-mode="card"] {
+    width: 85.6mm !important;
+  }
+
+  body[data-print-mode="card"] .card-stage,
+  body[data-print-mode="card"] .card-3d {
+    display: contents !important;
+    transform: none !important;
+  }
+
+  body[data-print-mode="card"] .card-face {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    backface-visibility: visible !important;
+    -webkit-backface-visibility: visible !important;
+    pointer-events: auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  body[data-print-mode="card"] .wallet-card-surface {
+    width: 85.6mm !important;
+    height: 54mm !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  body[data-print-mode="card"] .card-face-front {
+    display: block !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+
+  body[data-print-mode="card"] .card-face-back {
+    display: block !important;
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+}
