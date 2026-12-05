@@ -13,7 +13,7 @@ const TABS = [
 const TAB_ORDER = ['identity', 'medical', 'contacts'];
 
 const inputBaseClass =
-  'w-full border border-[#e2e6ed] bg-[#fbfcfd] rounded-[8px] px-3 py-2.5 text-[12px] text-[#182331] outline-none transition-all duration-200 focus:border-[#c91520] focus:ring-[3px] focus:ring-[#c91520]/10 focus:bg-white';
+  'block w-full min-w-0 box-border border border-[#e2e6ed] bg-[#fbfcfd] rounded-[9px] px-3.5 py-3 text-[14px] leading-5 text-[#182331] outline-none transition-all duration-200 focus:border-[#c91520] focus:ring-[3px] focus:ring-[#c91520]/10 focus:bg-white';
 
 export default function BuilderForm({
   profile,
@@ -134,7 +134,7 @@ export default function BuilderForm({
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-[1.35fr_0.65fr_1fr] gap-3 items-start">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.35fr)_minmax(100px,0.65fr)_minmax(0,1fr)] gap-3 items-start">
                 <div className="sm:col-span-2 md:col-span-1 min-w-0">
                   <label
                     htmlFor="fullName"
@@ -150,7 +150,7 @@ export default function BuilderForm({
                     onFocus={() => onFocusSide('front')}
                     onChange={(e) => onUpdateField('fullName', e.target.value)}
                     placeholder="Enter your full name"
-                    className={`${inputBaseClass} h-[42px]`}
+                    className={`${inputBaseClass} h-[46px]`}
                   />
                 </div>
 
@@ -172,7 +172,7 @@ export default function BuilderForm({
                     onFocus={() => onFocusSide('front')}
                     onChange={(e) => onUpdateField('age', e.target.value)}
                     placeholder="e.g. 28"
-                    className={`${inputBaseClass} h-[42px] ${
+                    className={`${inputBaseClass} h-[46px] ${
                       ageError ? '!border-[#c91520] !bg-[#fff8f8]' : ''
                     }`}
                   />
@@ -200,7 +200,7 @@ export default function BuilderForm({
                     onFocus={() => onFocusSide('front')}
                     onChange={(e) => onDobChange(e.target.value)}
                     title="Select date of birth to auto-calculate age"
-                    className={`${inputBaseClass} h-[42px]`}
+                    className={`${inputBaseClass} h-[46px]`}
                   />
                 </div>
               </div>
@@ -399,7 +399,7 @@ export default function BuilderForm({
                   onFocus={() => onFocusSide('front')}
                   onChange={(e) => onUpdateField('notes', e.target.value)}
                   placeholder="Add medications, implants, or responder instructions..."
-                  className={`${inputBaseClass} resize-y min-h-[78px] leading-[1.5]`}
+                  className={`${inputBaseClass} resize-y min-h-[104px] leading-[1.5]`}
                 />
                 <div
                   className={`flex justify-between mt-1.5 font-mono text-[8.5px] transition-colors ${getCounterTone(

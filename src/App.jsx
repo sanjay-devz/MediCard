@@ -366,10 +366,10 @@ export default function App() {
         saveStatus={saveStatus}
       />
 
-      <main className="print-shell max-w-[1200px] w-[94%] sm:w-[92%] mx-auto">
+      <main className="print-shell max-w-[1440px] w-[96%] sm:w-[94%] mx-auto">
         <HeroBanner readiness={readiness} />
 
-        <div className="print-grid grid grid-cols-1 lg:grid-cols-[minmax(360px,460px)_minmax(0,1fr)] gap-6 items-start">
+        <div className="print-grid grid grid-cols-1 lg:grid-cols-[minmax(420px,0.95fr)_minmax(0,1.25fr)] gap-6 xl:gap-8 items-start">
           <PreviewDock
             profile={activeProfile}
             formattedAge={ageValidation.formatted}
