@@ -10,12 +10,627 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
+  <link rel="stylesheet" href="style.css">
   <style id="printPageStyle">
     @page { size: auto; margin: 12mm; }
   </style>
 </head>
-<body id="top" data-print-mode="sheet" class="min-h-screen bg-[#f3f5f8] text-[#182331] font-sans antialiased overflow-x-hidden selection:bg-[#c91520]/15 selection:text-[#c91520]">
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
+<body id="top" data-print-mode="sheet">
+
+  <header class="topbar">
+    <a class="brand" href="#top" id="brandLink">
+      <span class="brand-mark" aria-hidden="true">+</span>
+      <span class="brand-copy">
+        <strong>MEDI<span>CARD</span></strong>
+        <small>EMERGENCY ID STUDIO</small>
+      </span>
+    </a>
+
+    <div class="topbar-center">
+      <div class="profile-bar" aria-label="Saved card profiles">
+        <label class="sr-only" for="profileSelect">Active card profile</label>
+        <select id="profileSelect" class="profile-select" title="Switch card profile"></select>
+        <button type="button" class="icon-pill-btn" id="newProfileBtn" title="Create new card profile">+ New</button>
+        <button type="button" class="icon-pill-btn" id="renameProfileBtn" title="Rename current profile">Rename</button>
+        <button type="button" class="icon-pill-btn is-danger" id="deleteProfileBtn" title="Delete current profile">Delete</button>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <span class="secure-indicator" id="saveStatus" role="status" aria-live="polite">
+        <i aria-hidden="true"></i>
+        <span id="saveStatusText">SAVED ON THIS DEVICE</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="page-shell">
+
+    <!-- COMPACT INTERACTIVE HERO -->
+
+    <section class="welcome">
+      <div class="welcome-copy">
+        <div class="eyebrow">
+          <span aria-hidden="true"></span> INTERACTIVE EMERGENCY IDENTITY BUILDER
+        </div>
+
+        <h1>Be prepared, <em>stay protected.</em></h1>
+
+        <p>
+          Customize your wallet card with live 3D preview, medical flags,
+          age calculation, multiple profiles, PDF download, and home-printer cut sheets.
+        </p>
+      </div>
+
+      <div class="welcome-metrics">
+        <div class="readiness-pill" id="readinessHero">
+          <div class="readiness-ring" id="readinessRing" style="--pct: 0">
+            <span id="readinessPct">0%</span>
+          </div>
+          <div>
+            <small>CARD READINESS</small>
+            <strong id="readinessLabel">Needs details</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TWO-COLUMN INTERACTIVE STUDIO -->
+
+    <div class="studio-grid">
+
+      <!-- LEFT STICKY COLUMN: LIVE 3D PREVIEW & EXPORT DOCK -->
+
+      <aside class="studio-preview" aria-labelledby="previewHeading">
+
+        <div class="preview-panel">
+
+          <div class="panel-top-row">
+            <div>
+              <span class="step-label">LIVE 3D PREVIEW</span>
+              <h2 id="previewHeading">Wallet Card</h2>
+            </div>
+
+            <span class="live-tag" id="liveTag">
+              <i aria-hidden="true"></i>
+              <span id="liveTagText">FRONT SIDE</span>
+            </span>
+          </div>
+
+          <div class="print-sheet-header" aria-hidden="true">
+            <strong>MEDICARD — WALLET EMERGENCY ID (85.6 × 54 MM EACH)</strong>
+            <span>Cut along dashed borders and fold or laminate back-to-back</span>
+          </div>
+
+          <div class="card-stage" id="stage">
+
+            <div
+              class="card-3d"
+              id="card3d"
+              role="button"
+              tabindex="0"
+              aria-label="Emergency ID card preview. Showing front side. Press Enter or click to flip."
+            >
+
+              <!-- FRONT SIDE -->
+
+              <div class="card-face front-face" id="frontFace" aria-hidden="false">
+                <article class="wallet-card front" id="frontCard">
+                  <div class="card-glare" aria-hidden="true"></div>
+
+                <div class="card-topline">
+                  <div class="card-brand">
+                    <span class="mini-cross" aria-hidden="true">+</span>
+                    <span>
+                      MEDICARD
+                      <small>PERSONAL HEALTH ID</small>
+                    </span>
+                  </div>
+
+                  <div class="card-top-badges">
+                    <span class="donor-badge" id="cardDonorBadge" hidden>ORGAN DONOR</span>
+                    <span class="card-chip">EMERGENCY</span>
+                  </div>
+                </div>
+
+                <div class="card-main-title">
+                  <div>
+                    <span class="micro-label">MEDICAL IDENTIFICATION</span>
+                    <h3>IN CASE OF<br>EMERGENCY</h3>
+                  </div>
+
+                  <div class="card-avatar-slot" id="cardAvatarSlot" hidden>
+                    <img id="cardAvatarImg" alt="Cardholder photo">
+                  </div>
+
+                  <div class="large-cross" id="cardLargeCross" aria-hidden="true">+</div>
+                </div>
+
+                <div class="card-person">
+                  <div class="card-person-name">
+                    <span class="micro-label">CARD HOLDER</span>
+                    <strong id="cardName">YOUR NAME</strong>
+                  </div>
+                  <div class="card-person-age">
+                    <span class="micro-label">AGE</span>
+                    <strong id="cardAge">--</strong>
+                  </div>
+                </div>
+
+                <div class="card-lower">
+
+                  <div class="blood-box" id="bloodBox">
+                    <span>BLOOD GROUP</span>
+                    <strong id="cardBlood">--</strong>
+                  </div>
+
+                  <div class="medical-stack">
+
+                    <div id="allergiesBox">
+                      <span>ALLERGIES</span>
+                      <p id="cardAllergies">None specified</p>
+                    </div>
+
+                    <div id="notesBox">
+                      <span>MEDICAL NOTES</span>
+                      <p id="cardNotes">None specified</p>
+                    </div>
+
+                  </div>
+                </div>
+
+                <div class="card-bottom">
+                  <span id="cardFlagsLine">KEEP THIS CARD WITH YOU</span>
+                  <span>01 — 02</span>
+                </div>
+
+                </article>
+              </div>
+
+              <!-- BACK SIDE -->
+
+              <div class="card-face back-face" id="backFace" aria-hidden="true">
+                <article class="wallet-card back" id="backCard">
+                  <div class="card-glare" aria-hidden="true"></div>
+
+                <div class="card-topline">
+                  <div class="card-brand">
+                    <span class="mini-cross" aria-hidden="true">+</span>
+                    <span>
+                      MEDICARD
+                      <small>PERSONAL HEALTH ID</small>
+                    </span>
+                  </div>
+
+                  <span class="card-chip">CONTACTS</span>
+                </div>
+
+                <div class="back-heading">
+                  <span class="micro-label">HELP IS ONE CALL AWAY</span>
+                  <h3>EMERGENCY<br><em>CONTACTS</em></h3>
+                </div>
+
+                <div class="contact-preview">
+                  <span class="contact-count">01</span>
+                  <div class="contact-details">
+                    <strong id="cardContact1">CONTACT ONE</strong>
+                    <small id="cardRelation1">Relationship</small>
+                    <a id="cardPhone1" class="card-phone is-placeholder" tabindex="-1">Phone number</a>
+                  </div>
+                </div>
+
+                <div class="contact-preview">
+                  <span class="contact-count">02</span>
+                  <div class="contact-details">
+                    <strong id="cardContact2">CONTACT TWO</strong>
+                    <small id="cardRelation2">Relationship</small>
+                    <a id="cardPhone2" class="card-phone is-placeholder" tabindex="-1">Phone number</a>
+                  </div>
+                </div>
+
+                <div class="card-bottom">
+                  <span>PLEASE CONTACT THE PEOPLE ABOVE</span>
+                  <span>02 — 02</span>
+                </div>
+
+                </article>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- CARD CONTROLS -->
+
+          <div class="preview-controls">
+
+            <div class="side-switch" role="group" aria-label="Card side">
+              <button type="button" class="side-btn active"
+                id="frontBtn" aria-pressed="true">
+                01 Front
+              </button>
+
+              <button type="button" class="side-btn"
+                id="backBtn" aria-pressed="false">
+                02 Back
+              </button>
+            </div>
+
+          </div>
+
+          <!-- EXPORT & PRINT DOCK -->
+
+          <div class="export-dock">
+            <div class="print-mode-row">
+              <label for="printModeSelect">PDF / PRINT LAYOUT</label>
+              <select id="printModeSelect">
+                <option value="sheet">Home Printer (Cut-Out Sheet)</option>
+                <option value="card">Exact Card Size (85.6 × 54 mm)</option>
+              </select>
+            </div>
+
+            <div class="export-primary-actions">
+              <button type="button" class="print-btn" id="downloadPdfBtn">
+                <span aria-hidden="true">⬇</span> DOWNLOAD PDF
+              </button>
+
+              <button type="button" class="utility-btn is-print-outline" id="printBtn">
+                ↗ Print Card
+              </button>
+            </div>
+          </div>
+
+          <div class="prompt-bar" id="promptBar" hidden role="dialog" aria-labelledby="promptTitle">
+            <label id="promptTitle" for="promptInput">Profile name</label>
+            <div class="prompt-input-row">
+              <input type="text" id="promptInput" maxlength="24" placeholder="Enter profile name">
+              <button type="button" class="confirm-yes" id="promptSaveBtn">Save</button>
+              <button type="button" class="confirm-no" id="promptCancelBtn">Cancel</button>
+            </div>
+          </div>
+
+          <p class="action-toast" id="actionToast" role="status" aria-live="polite" hidden></p>
+
+        </div>
+
+        <div class="privacy-card">
+          <span class="privacy-symbol" aria-hidden="true">✓</span>
+          <div>
+            <strong>Private &amp; offline-ready</strong>
+            <p>
+              All profiles, photos, and notes stay strictly in this browser's
+              local storage — nothing is sent to any server.
+            </p>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- RIGHT COLUMN: INTERACTIVE STEP BUILDER -->
+
+      <section class="details-section" aria-labelledby="detailsHeading">
+
+        <div class="section-heading details-heading">
+          <div>
+            <span class="step-label">CARD BUILDER</span>
+            <h2 id="detailsHeading">Customize your details</h2>
+            <p>Pick your blood type or type directly to update the card.</p>
+          </div>
+          <span class="edit-icon" aria-hidden="true">✎</span>
+        </div>
+
+        <!-- INTERACTIVE STEP FILTER TABS -->
+
+        <div class="step-tabs" role="tablist" aria-label="Card sections">
+          <button type="button" class="step-tab active" role="tab" aria-selected="true" data-tab="all">
+            All Sections
+          </button>
+          <button type="button" class="step-tab" role="tab" aria-selected="false" data-tab="identity">
+            Identity
+          </button>
+          <button type="button" class="step-tab" role="tab" aria-selected="false" data-tab="medical">
+            Medical
+          </button>
+          <button type="button" class="step-tab" role="tab" aria-selected="false" data-tab="contacts">
+            Contacts
+          </button>
+        </div>
+
+        <form id="emergencyForm" autocomplete="off" novalidate>
+
+          <!-- PERSONAL IDENTITY -->
+
+          <section class="form-panel" data-section="identity">
+
+            <div class="panel-heading">
+              <div>
+                <h3>Personal identity</h3>
+                <p>Name, age, photo, and donor status</p>
+              </div>
+            </div>
+
+            <div class="form-grid personal-grid">
+
+              <div class="field">
+                <label for="fullName">FULL NAME</label>
+                <input id="fullName" type="text"
+                  maxlength="45"
+                  data-side="front"
+                  placeholder="Enter your full name">
+              </div>
+
+              <div class="field" id="ageField">
+                <label for="age">AGE (YEARS)</label>
+                <input id="age" type="number"
+                  inputmode="numeric"
+                  min="0"
+                  max="130"
+                  step="1"
+                  data-side="front"
+                  placeholder="e.g. 28">
+                <small class="field-error" id="ageError" aria-live="polite"></small>
+              </div>
+
+              <div class="field">
+                <label for="dob">DATE OF BIRTH</label>
+                <input id="dob" type="date" data-side="front" title="Select date of birth to auto-calculate age">
+              </div>
+
+            </div>
+
+            <!-- PHOTO & ORGAN DONOR ROW -->
+
+            <div class="identity-extras">
+
+              <div class="photo-uploader">
+                <div class="photo-thumb" id="photoThumbPreview">
+                  <span aria-hidden="true">👤</span>
+                </div>
+                <div class="photo-meta">
+                  <strong>Cardholder photo (optional)</strong>
+                  <small>Shown on front of card for visual ID</small>
+                  <div class="photo-btns">
+                    <button type="button" class="mini-action-btn" id="uploadPhotoBtn">Upload photo</button>
+                    <button type="button" class="mini-action-btn is-muted" id="removePhotoBtn" hidden>Remove</button>
+                    <input type="file" id="photoInput" accept="image/*" hidden>
+                  </div>
+                </div>
+              </div>
+
+              <label class="switch-card" for="organDonor">
+                <input type="checkbox" id="organDonor" data-side="front">
+                <span class="switch-track" aria-hidden="true"></span>
+                <span>
+                  <strong>Organ Donor</strong>
+                  <small>Adds badge on front</small>
+                </span>
+              </label>
+
+            </div>
+
+          </section>
+
+          <!-- MEDICAL INFORMATION -->
+
+          <section class="form-panel" data-section="medical">
+
+            <div class="panel-heading">
+              <div>
+                <h3>Medical information</h3>
+                <p>Blood group, allergies, and medical notes</p>
+              </div>
+            </div>
+
+            <!-- BLOOD GROUP PILL MATRIX -->
+
+            <div class="field">
+              <label id="bloodGroupLabel">BLOOD GROUP</label>
+              <div class="blood-pills" id="bloodPills" role="group" aria-labelledby="bloodGroupLabel">
+                <button type="button" class="pill-btn" data-blood="A+" aria-pressed="false">A+</button>
+                <button type="button" class="pill-btn" data-blood="A-" aria-pressed="false">A-</button>
+                <button type="button" class="pill-btn" data-blood="B+" aria-pressed="false">B+</button>
+                <button type="button" class="pill-btn" data-blood="B-" aria-pressed="false">B-</button>
+                <button type="button" class="pill-btn" data-blood="AB+" aria-pressed="false">AB+</button>
+                <button type="button" class="pill-btn" data-blood="AB-" aria-pressed="false">AB-</button>
+                <button type="button" class="pill-btn" data-blood="O+" aria-pressed="false">O+</button>
+                <button type="button" class="pill-btn" data-blood="O-" aria-pressed="false">O-</button>
+              </div>
+              <input type="hidden" id="bloodGroup" value="">
+            </div>
+
+            <div class="field block-field">
+              <label for="allergies">ALLERGIES</label>
+              <input id="allergies" type="text"
+                maxlength="70"
+                data-side="front"
+                placeholder="e.g. Penicillin, Peanuts, Latex">
+
+              <div class="counter" id="allergiesCounterRow">
+                <span>UP TO 70 CHARACTERS</span>
+                <span id="allergiesCounter">0 / 70</span>
+              </div>
+            </div>
+
+            <div class="field block-field">
+              <label for="notes">MEDICAL NOTES &amp; MEDICATIONS</label>
+              <textarea id="notes" maxlength="150"
+                rows="3"
+                data-side="front"
+                placeholder="Add medications, implants, or responder instructions..."></textarea>
+
+              <div class="counter" id="notesCounterRow">
+                <span>UP TO 150 CHARACTERS</span>
+                <span id="counter">0 / 150</span>
+              </div>
+            </div>
+
+          </section>
+
+          <!-- EMERGENCY CONTACTS -->
+
+          <section class="form-panel" data-section="contacts">
+
+            <div class="panel-heading panel-heading-split">
+              <div class="panel-heading-left">
+                <div>
+                  <h3>Emergency contacts</h3>
+                  <p>People responders should call first</p>
+                </div>
+              </div>
+
+              <button type="button" class="mini-action-btn" id="swapContactsBtn" title="Swap primary and secondary contacts">
+                ⇅ Swap 01 ↔ 02
+              </button>
+            </div>
+
+            <div class="contact-fields">
+
+              <!-- PRIMARY CONTACT -->
+
+              <div class="contact-form">
+
+                <div class="contact-form-title">
+                  <span>01</span>
+                  <div>
+                    <strong>Primary contact</strong>
+                    <small>First person to contact</small>
+                  </div>
+                </div>
+
+                <div class="form-grid">
+
+                  <div class="field">
+                    <label for="contact1">NAME</label>
+                    <input id="contact1" type="text"
+                      maxlength="35"
+                      data-side="back"
+                      placeholder="Contact name">
+                  </div>
+
+                  <div class="field">
+                    <label for="relation1">RELATIONSHIP</label>
+                    <input id="relation1" type="text"
+                      maxlength="25"
+                      list="relationSuggestions"
+                      data-side="back"
+                      placeholder="e.g. Spouse, Parent">
+                  </div>
+
+                  <div class="field" id="phone1Field">
+                    <label for="phone1">PHONE NUMBER</label>
+                    <input id="phone1" type="tel"
+                      inputmode="tel"
+                      maxlength="20"
+                      data-side="back"
+                      placeholder="e.g. +1 555 014 2890">
+                    <small class="field-error" id="phone1Error" aria-live="polite"></small>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- SECONDARY CONTACT -->
+
+              <div class="contact-form">
+
+                <div class="contact-form-title">
+                  <span>02</span>
+                  <div>
+                    <strong>Secondary contact</strong>
+                    <small>Backup person or doctor</small>
+                  </div>
+                </div>
+
+                <div class="form-grid">
+
+                  <div class="field">
+                    <label for="contact2">NAME</label>
+                    <input id="contact2" type="text"
+                      maxlength="35"
+                      data-side="back"
+                      placeholder="Contact name">
+                  </div>
+
+                  <div class="field">
+                    <label for="relation2">RELATIONSHIP</label>
+                    <input id="relation2" type="text"
+                      maxlength="25"
+                      list="relationSuggestions"
+                      data-side="back"
+                      placeholder="e.g. Primary Doctor">
+                  </div>
+
+                  <div class="field" id="phone2Field">
+                    <label for="phone2">PHONE NUMBER</label>
+                    <input id="phone2" type="tel"
+                      inputmode="tel"
+                      maxlength="20"
+                      data-side="back"
+                      placeholder="e.g. +1 555 019 4412">
+                    <small class="field-error" id="phone2Error" aria-live="polite"></small>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+
+            <datalist id="relationSuggestions">
+              <option value="Spouse">
+              <option value="Parent">
+              <option value="Sibling">
+              <option value="Partner">
+              <option value="Friend">
+              <option value="Primary Doctor">
+              <option value="Neighbor">
+            </datalist>
+
+          </section>
+
+        </form>
+
+        <!-- STEP FOOTER NAVIGATION -->
+
+        <div class="step-footer-nav" id="stepFooterNav" hidden>
+          <button type="button" class="utility-btn" id="prevStepBtn">← Previous Step</button>
+          <button type="button" class="utility-btn is-primary-outline" id="nextStepBtn">Next Step →</button>
+        </div>
+
+        <!-- BUILDER BOTTOM ACTIONS (FILL SAMPLE & RESET) -->
+
+        <div class="builder-footer-actions">
+          <button type="button" class="utility-btn" id="sampleBtn">
+            ✦&nbsp; Fill Sample
+          </button>
+          <button type="button" class="utility-btn is-reset-btn" id="clearBtn">
+            ↺&nbsp; Reset Card
+          </button>
+        </div>
+
+      </section>
+
+    </div>
+
+    <footer class="footer">
+      <span><b>MEDICARD</b> / INTERACTIVE EMERGENCY ID STUDIO</span>
+      <span>DESIGNED FOR EVERYDAY SAFETY <i aria-hidden="true">✚</i></span>
+    </footer>
+
+  </main>
+
+  <!-- CONFIRMATION POPUP MODAL -->
+
+  <div class="confirm-modal" id="confirmModal" hidden role="alertdialog" aria-modal="true" aria-labelledby="confirmModalTitle" aria-describedby="confirmModalDesc">
+    <div class="confirm-dialog">
+      <div class="confirm-icon" aria-hidden="true">!</div>
+      <h3 id="confirmModalTitle">Confirm action</h3>
+      <p id="confirmModalDesc">Are you sure you want to proceed?</p>
+      <div class="confirm-dialog-actions">
+        <button type="button" class="confirm-no" id="cancelActionBtn">Cancel</button>
+        <button type="button" class="confirm-yes" id="confirmActionBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
