@@ -1928,6 +1928,52 @@ button {
   .secure-indicator {
     display: none;
   }
+
+  /* Keep the fixed-ratio wallet card's medical section clear of its footer. */
+  .wallet-card {
+    padding: 4.2%;
+  }
+
+  .card-main-title {
+    margin: 1% 0 .6%;
+  }
+
+  .card-main-title h3 {
+    font-size: clamp(13px, 4cqw, 21px);
+  }
+
+  .card-person {
+    padding-bottom: 1.2%;
+  }
+
+  .card-lower {
+    grid-template-columns: 20cqw minmax(0, 1fr);
+    gap: 1.5cqw;
+    margin: .7% 0;
+  }
+
+  .medical-stack {
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: .6cqw;
+  }
+
+  .medical-stack > div {
+    padding: .5cqw 1.2cqw;
+  }
+
+  .medical-stack p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    line-height: 1.08;
+  }
+
+  .card-bottom {
+    flex: 0 0 auto;
+    padding-top: 1%;
+  }
 }
 
 /* PRINT SETTINGS */
