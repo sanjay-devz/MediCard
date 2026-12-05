@@ -328,17 +328,17 @@ export default function WalletCard3D({ profile, formattedAge, side, onFlip }) {
               <span className="font-mono font-semibold text-[clamp(11px,2.5cqw,15px)] text-[#c91520] shrink-0">
                 01
               </span>
-              <div className="min-w-0 flex-1 flex flex-col justify-center gap-[0.35cqw]">
-                <strong className="block font-sans font-extrabold text-[clamp(9px,2.3cqw,13.5px)] leading-[1.15] whitespace-nowrap overflow-hidden text-ellipsis">
+              <div className="min-w-0 flex-1 flex flex-col justify-center gap-[0.65cqw]">
+                <strong className="block font-sans font-extrabold text-[clamp(12px,3cqw,17px)] leading-[1.15] whitespace-nowrap overflow-hidden text-ellipsis">
                   {contact1Name}
                 </strong>
-                <small className="block text-[#6e7a8c] text-[clamp(7.2px,1.7cqw,10px)] leading-[1.15] whitespace-nowrap overflow-hidden text-ellipsis">
+                <small className="block font-semibold text-[#546174] text-[clamp(10px,2.2cqw,12.5px)] leading-[1.2] whitespace-nowrap overflow-hidden text-ellipsis">
                   {contact1Rel}
                 </small>
                 <a
                   href={contact1Href || undefined}
                   tabIndex={contact1Href ? undefined : -1}
-                  className={`card-phone inline-block text-[#c91520] font-mono font-semibold text-[clamp(8.2px,1.9cqw,11.5px)] leading-[1.15] no-underline whitespace-nowrap overflow-hidden text-ellipsis ${
+                  className={`card-phone inline-block text-[#c91520] font-mono font-bold text-[clamp(11px,2.65cqw,15px)] leading-[1.2] no-underline whitespace-nowrap overflow-hidden text-ellipsis ${
                     contact1Phone ? 'hover:underline' : 'pointer-events-none'
                   }`}
                 >
@@ -352,17 +352,17 @@ export default function WalletCard3D({ profile, formattedAge, side, onFlip }) {
               <span className="font-mono font-semibold text-[clamp(11px,2.5cqw,15px)] text-[#c91520] shrink-0">
                 02
               </span>
-              <div className="min-w-0 flex-1 flex flex-col justify-center gap-[0.35cqw]">
-                <strong className="block font-sans font-extrabold text-[clamp(9px,2.3cqw,13.5px)] leading-[1.15] whitespace-nowrap overflow-hidden text-ellipsis">
+              <div className="min-w-0 flex-1 flex flex-col justify-center gap-[0.65cqw]">
+                <strong className="block font-sans font-extrabold text-[clamp(12px,3cqw,17px)] leading-[1.15] whitespace-nowrap overflow-hidden text-ellipsis">
                   {contact2Name}
                 </strong>
-                <small className="block text-[#6e7a8c] text-[clamp(7.2px,1.7cqw,10px)] leading-[1.15] whitespace-nowrap overflow-hidden text-ellipsis">
+                <small className="block font-semibold text-[#546174] text-[clamp(10px,2.2cqw,12.5px)] leading-[1.2] whitespace-nowrap overflow-hidden text-ellipsis">
                   {contact2Rel}
                 </small>
                 <a
                   href={contact2Href || undefined}
                   tabIndex={contact2Href ? undefined : -1}
-                  className={`card-phone inline-block text-[#c91520] font-mono font-semibold text-[clamp(8.2px,1.9cqw,11.5px)] leading-[1.15] no-underline whitespace-nowrap overflow-hidden text-ellipsis ${
+                  className={`card-phone inline-block text-[#c91520] font-mono font-bold text-[clamp(11px,2.65cqw,15px)] leading-[1.2] no-underline whitespace-nowrap overflow-hidden text-ellipsis ${
                     contact2Phone ? 'hover:underline' : 'pointer-events-none'
                   }`}
                 >
